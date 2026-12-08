@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171412">
+  <meta name="description" content="Discover the latest fashion at Her Fashion Box by Miss Shee, Kisementi, Kampala. Explore the collection and request a styling appointment.">
+  <title>Her Fashion Box | Miss Shee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #211b1a;
+      --muted: #766b67;
+      --cream: #f8f4ef;
+      --paper: #fffdfa;
+      --rose: #bd817c;
+      --rose-dark: #965d59;
+      --line: #e9dfd8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 18px 50px rgba(43, 28, 24, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .announcement { background: var(--ink); color: #f8eee8; text-align: center; padding: 10px 16px; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+    .header { position: sticky; top: 0; z-index: 20; background: rgba(255,253,250,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(233,223,216,.8); }
+    .nav-wrap { max-width: 1240px; margin: auto; padding: 0 5%; min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose-dark); font-family: var(--serif); font-size: 1.05rem; }
+    .brand-name { font-family: var(--serif); font-size: 1.12rem; line-height: 1.05; letter-spacing: .02em; }
+    .brand-sub { display: block; margin-top: 5px; color: var(--muted); font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 31px; }
+    .nav-links a { font-size: .78rem; font-weight: 600; color: #514744; transition: color .2s; }
+    .nav-links a:hover { color: var(--rose-dark); }
+    .nav-cta, .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; background: var(--ink); color: white; padding: 14px 21px; font-size: .76rem; font-weight: 700; letter-spacing: .06em; transition: transform .25s, background .25s; cursor: pointer; }
+    .nav-cta:hover, .btn:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 1.5rem; color: var(--ink); cursor: pointer; }
+    .hero { background: var(--cream); overflow: hidden; }
+    .hero-inner { max-width: 1240px; min-height: 610px; margin: auto; padding: 68px 5% 76px; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 5%; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--rose-dark); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 32px; height: 1px; background: var(--rose); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 560px; margin: 22px 0 20px; font-family: var(--serif); font-size: clamp(3.2rem, 6.2vw, 5.7rem); line-height: .99; font-weight: 500; letter-spacing: -.045em; }
+    h1 em { color: var(--rose-dark); font-weight: 500; }
+    .hero-copy { max-width: 430px; color: var(--muted); font-size: .98rem; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #bca9a0; padding: 13px 20px; font-size: .76rem; font-weight: 700; transition: .2s; }
+    .btn-outline:hover { border-color: var(--rose-dark); color: var(--rose-dark); }
+    .hero-note { margin-top: 35px; color: #8b7c75; font-size: .7rem; letter-spacing: .06em; }
+    .hero-visual { position: relative; min-height: 475px; }
+    .hero-main { position: absolute; top: 0; right: 8%; width: 63%; height: 430px; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-main img { height: 100%; transition: transform .8s; }
+    .hero-main:hover img { transform: scale(1.045); }
+    .hero-small { position: absolute; left: 0; bottom: 0; width: 39%; height: 245px; border: 9px solid var(--cream); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-small img { height: 100%; }
+    .hero-stamp { position: absolute; right: 0; bottom: 35px; width: 112px; height: 112px; display: grid; place-items: center; text-align: center; border-radius: 50%; background: var(--rose); color: white; font-family: var(--serif); font-size: .9rem; line-height: 1.3; transform: rotate(9deg); }
+    .section { padding: 100px 5%; }
+    .section-inner { max-width: 1240px; margin: auto; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 38px; }
+    .section-heading h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(2.3rem, 4vw, 3.6rem); font-weight: 500; letter-spacing: -.035em; }
+    .section-heading p { max-width: 360px; margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.8; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 27px; }
+    .filter-btn { border: 1px solid var(--line); background: transparent; padding: 9px 16px; color: var(--muted); font-size: .72rem; cursor: pointer; transition: .2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .product { min-width: 0; animation: rise .55s both; }
+    .product-image { position: relative; height: 340px; overflow: hidden; background: var(--cream); }
+    .product-image img { height: 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .product:hover .product-image img { transform: scale(1.07); }
+    .product-tag { position: absolute; top: 13px; left: 13px; padding: 7px 10px; background: rgba(255,253,250,.92); color: var(--rose-dark); font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .product-info { display: flex; justify-content: space-between; gap: 10px; padding-top: 15px; }
+    .product-info h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
+    .product-info p { margin: 0; color: var(--muted); font-size: .7rem; }
+    .product-arrow { color: var(--rose-dark); font-size: 1.15rem; }
+    .story { background: #f2e9e3; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+    .story-image { position: relative; height: 500px; }
+    .story-image img { height: 100%; }
+    .story-image:after { content: ""; position: absolute; top: 18px; left: 18px; right: -18px; bottom: -18px; border: 1px solid #c59b91; z-index: 0; pointer-events: none; }
+    .story-image img { position: relative; z-index: 1; }
+    .story-copy h2 { margin: 16px 0 22px; font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 3.8rem); line-height: 1.08; font-weight: 500; }
+    .story-copy p { color: #766b67; font-size: .9rem; line-height: 1.95; }
+    .story-signature { margin-top: 26px; color: var(--rose-dark); font-family: var(--serif); font-size: 1.5rem; font-style: italic; }
+    .services { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--line); }
+    .service { padding: 34px 30px; }
+    .service + .service { border-left: 1px solid var(--line); }
+    .service-number { color: var(--rose); font-family: var(--serif); font-size: 1.5rem; }
+    .service h3 { margin: 18px 0 10px; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+    .service p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.8; }
+    .booking { background: var(--ink); color: white; }
+    .booking-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; align-items: start; }
+    .booking .eyebrow { color: #d9aaa3; }
+    .booking h2 { margin: 15px 0 20px; font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 3.7rem); line-height: 1.08; font-weight: 500; }
+    .booking-copy { color: #c5b9b3; font-size: .87rem; line-height: 1.9; }
+    .booking-detail { margin-top: 28px; color: #e6d9d2; font-size: .78rem; line-height: 2; }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 30px; background: #2b2422; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #e2d4ce; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #514441; border-radius: 0; background: #211b1a; color: white; padding: 13px 12px; outline: none; font-size: .82rem; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #d09a92; }
+    .field select option { background: #211b1a; }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .booking-form .btn { grid-column: 1 / -1; background: var(--rose); color: white; }
+    .booking-form .btn:hover { background: #a66b66; }
+    .form-note, .form-success { grid-column: 1 / -1; margin: 0; font-size: .72rem; line-height: 1.6; }
+    .form-note { color: #b8aaa4; }
+    .form-success { display: none; color: #f2c5bd; }
+    .visit { background: var(--cream); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+    .visit h2 { margin: 13px 0 17px; font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 500; }
+    .visit p { color: var(--muted); font-size: .87rem; line-height: 1.9; }
+    .visit-card { padding: 32px; background: var(--paper); box-shadow: var(--shadow); }
+    .visit-card h3 { margin-bottom: 18px; font-family: var(--serif); font-size: 1.4rem; font-weight: 500; }
+    .visit-line { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .visit-line strong { color: var(--ink); font-weight: 600; text-align: right; }
+    footer { padding: 34px 5%; background: #171412; color: #d8ccc5; }
+    .footer-inner { max-width: 1240px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: white; font-family: var(--serif); font-size: 1.1rem; }
+    footer p { margin: 5px 0 0; color: #a99c95; font-size: .68rem; }
+    .footer-links { display: flex; gap: 22px; font-size: .72rem; }
+    .footer-links a:hover { color: #e1aaa2; }
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 950px) {
+      .nav-links { gap: 18px; }
+      .hero-inner { min-height: 550px; }
+      .hero-visual { min-height: 410px; }
+      .hero-main { height: 370px; }
+      .hero-small { height: 205px; }
+      .products { grid-template-columns: repeat(2,1fr); gap: 28px 18px; }
+      .product-image { height: 390px; }
+      .booking-grid { gap: 5%; }
+    }
+    @media (max-width: 700px) {
+      .announcement { font-size: .58rem; letter-spacing: .1em; }
+      .nav-wrap { min-height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 18px 5% 24px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 20px; }
+      .nav-links.open { display: flex; }
+      .hero-inner { padding-top: 54px; grid-template-columns: 1fr; gap: 38px; }
+      h1 { font-size: clamp(3.1rem, 14vw, 4.6rem); }
+      .hero-visual { min-height: 390px; max-width: 520px; width: 100%; margin: auto; }
+      .hero-main { right: 7%; width: 67%; height: 345px; }
+      .hero-small { width: 40%; height: 190px; }
+      .hero-stamp { width: 88px; height: 88px; font-size: .74rem; bottom: 24px; }
+      .section { padding: 72px 5%; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 15px; }
+      .product-image { height: clamp(210px, 65vw, 340px); }
+      .story-grid, .booking-grid, .visit-grid { grid-template-columns: 1fr; gap: 48px; }
+      .story-image { height: 390px; margin-right: 15px; }
+      .services { grid-template-columns: 1fr; }
+      .service + .service { border-left: 0; border-top: 1px solid var(--line); }
+      .service { padding: 27px; }
+      .booking-form { padding: 22px 17px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .brand { min-width: 0; }
+      .brand-name { font-size: 1rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 240px; }
+      .products { gap: 25px 12px; }
+      .product-info h3 { font-size: .98rem; }
+      .product-info p { font-size: .65rem; }
+      .booking-form { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .booking-form .btn, .form-note, .form-success { grid-column: auto; }
+      .visit-card { padding: 23px 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little more confidence, one outfit at a time · Kisementi, Kampala</div>
+  <header class="header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Her Fashion Box home">
+        <span class="brand-mark">HFB</span>
+        <span><span class="brand-name">Her Fashion Box</span><span class="brand-sub">By Miss Shee</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">Our story</a><a href="#services">Services</a><a href="#visit">Find us</a>
+      </nav>
+      <a class="nav-cta" href="#booking">BOOK AN APPOINTMENT ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-content reveal">
+          <div class="eyebrow">Style begins here</div>
+          <h1>Wear your<br><em>confidence.</em></h1>
+          <p class="hero-copy">Find pieces that feel like you. Explore a curated fashion edit made for memorable moments, everyday elegance and everything in between.</p>
+          <div class="hero-actions"><a class="btn" href="#collection">EXPLORE THE COLLECTION <span>↗</span></a><a class="btn-outline" href="#booking">Book a visit</a></div>
+          <div class="hero-note">PERSONAL STYLE · FRESH FINDS · YOUR NEXT FAVOURITE LOOK</div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-main"><img src="https://images.unsplash.com/photo-1539109993877-9f7e7c5c8c9b?auto=format&fit=crop&w=1000&q=85" alt="Fashion editorial outfit" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85'"></div>
+          <div class="hero-small"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=85" alt="Friends exploring fashion"></div>
+          <div class="hero-stamp">Find your<br>own kind<br>of beautiful</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collection">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">The edit</div><h2>Made to be noticed.</h2></div>
+          <p>A little inspiration for your next look. Browse the style edit and get in touch to ask about pieces, sizes and availability.</p>
+        </div>
+        <div class="filters reveal" aria-label="Filter collection">
+          <button class="filter-btn active" data-filter="all">All styles</button><button class="filter-btn" data-filter="dresses">Dresses</button><button class="filter-btn" data-filter="casual">Everyday</button><button class="filter-btn" data-filter="statement">Statement</button>
+        </div>
+        <div class="products" id="productGrid">
+          <article class="product reveal" data-category="dresses"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85" alt="Elegant evening dress"><span class="product-tag">The occasion edit</span></div><div class="product-info"><div><h3>The Occasion Look</h3><p>For moments worth dressing up for</p></div><span class="product-arrow">↗</span></div></article>
+          <article class="product reveal" data-category="casual"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Contemporary everyday fashion"><span class="product-tag">Everyday favourite</span></div><div class="product-info"><div><h3>Everyday Ease</h3><p>Comfort with a polished finish</p></div><span class="product-arrow">↗</span></div></article>
+          <article class="product reveal" data-category="statement"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1539109993877-9f7e7c5c8c9b?auto=format&fit=crop&w=700&q=85" alt="Fashion editorial statement outfit"><span class="product-tag">Make an entrance</span></div><div class="product-info"><div><h3>Statement Pieces</h3><p>Looks that speak before you do</p></div><span class="product-arrow">↗</span></div></article>
+          <article class="product reveal" data-category="dresses"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85" alt="Chic dress on display"><span class="product-tag">A little elegance</span></div><div class="product-info"><div><h3>Soft Elegance</h3><p>Simple details, beautiful impact</p></div><span class="product-arrow">↗</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="about">
+      <div class="section-inner story-grid">
+        <div class="story-image reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Curated clothing and accessories"></div>
+        <div class="story-copy reveal"><div class="eyebrow">The Her Fashion Box feeling</div><h2>Fashion should feel like <em>you.</em></h2><p>At Her Fashion Box, style is more than what you wear. It is how you show up, how you express yourself and how you feel in every room you walk into.</p><p>Explore the collection, find a new favourite and let us help you put a look together for your next occasion.</p><div class="story-signature">With style, Miss Shee</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-inner">
+        <div class="section-heading reveal"><div><div class="eyebrow">A little extra</div><h2>Your style, your way.</h2></div><p>Make your shopping experience feel more personal. Choose the kind of help you would like when you visit.</p></div>
+        <div class="services reveal">
+          <div class="service"><span class="service-number">01</span><h3>Find your fit</h3><p>Get help exploring styles and finding pieces that work for your look.</p></div>
+          <div class="service"><span class="service-number">02</span><h3>Style appointment</h3><p>Request a dedicated visit to browse, try ideas and plan an outfit.</p></div>
+          <div class="service"><span class="service-number">03</span><h3>Occasion looks</h3><p>Looking for something special? Share your occasion and explore ideas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="section-inner booking-grid">
+        <div class="reveal"><div class="eyebrow">Let's make time for style</div><h2>Your next favourite look is waiting.</h2><p class="booking-copy">Want a more personal shopping experience? Send an appointment request and tell us what you have in mind.</p><div class="booking-detail">HER FASHION BOX · BY MISS SHEE<br>Kisementi, Kampala, Uganda</div></div>
+        <form class="booking-form reveal" id="bookingForm">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="e.g. Sarah" required></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="+256..." required></div>
+          <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
+          <div class="field"><label for="time">Preferred time</label><select id="time" name="time" required><option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+          <div class="field full"><label for="interest">What are you shopping for?</label><select id="interest" name="interest"><option>General shopping</option><option>An outfit for an occasion</option><option>Dresses</option><option>Everyday fashion</option><option>Personal styling</option></select></div>
+          <div class="field full"><label for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Tell us about the look or occasion you have in mind..."></textarea></div>
+          <button class="btn" type="submit">REQUEST APPOINTMENT <span>↗</span></button>
+          <p class="form-note">Demo booking form: requests are not sent to the shop yet. Connect this form to the shop's preferred phone, email or booking service before publishing for customers.</p>
+          <p class="form-success" id="formSuccess" role="status">Thank you! Your demo request has been captured on this page. Please contact the shop directly to confirm an appointment.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit">
+      <div class="section-inner visit-grid">
+        <div class="reveal"><div class="eyebrow">Come say hello</div><h2>Meet us in Kisementi.</h2><p>We would love to welcome you. Visit Her Fashion Box by Miss Shee in Kisementi, Kampala, and discover your next favourite look.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kisementi%2C+Kampala%2C+Uganda" target="_blank" rel="noopener">OPEN KISEMENTI MAP ↗</a></div>
+        <div class="visit-card reveal"><h3>Plan your visit</h3><div class="visit-line"><span>Location</span><strong>Kisementi, Kampala</strong></div><div class="visit-line"><span>Shop</span><strong>Her Fashion Box</strong></div><div class="visit-line"><span>By</span><strong>Miss Shee</strong></div><div class="visit-line"><span>Opening hours</span><strong>Please confirm with the shop</strong></div><div class="visit-line"><span>Appointments</span><strong>Request above</strong></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><div><div class="footer-brand">Her Fashion Box <span style="color:#d29a92">·</span> Miss Shee</div><p>Style that feels like you. · Kisementi, Kampala</p></div><div class="footer-links"><a href="#collection">Collection</a><a href="#booking">Appointments</a><a href="#visit">Find us</a></div><p>© <span id="year"></span> Her Fashion Box</p></div></footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.product').forEach((product, index) => {
+          const show = filter === 'all' || product.dataset.category === filter;
+          product.style.display = show ? '' : 'none';
+          if (show) {
+            product.style.animation = 'none';
+            requestAnimationFrame(() => product.style.animation = `rise .45s ${index * 70}ms both`);
+          }
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+    const dateInput = document.getElementById('date');
+    const today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    document.getElementById('bookingForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      document.getElementById('formSuccess').style.display = 'block';
+      event.currentTarget.reset();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
